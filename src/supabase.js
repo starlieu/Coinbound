@@ -1,6 +1,7 @@
 // Browser-side Supabase client helpers. Never expose a service_role key here.
 const URL_BASE = 'https://efriaruhhhinmvplqcwu.supabase.co';
 const PUBLISHABLE_KEY = 'sb_publishable_kA3enowJ55fo_o1tsv2IXA_u24lj4WK';
+const AUTH_REDIRECT_URL = 'https://starlieu.github.io/Coinbound';
 const KEY = 'coinbound-session';
 const listeners = new Set();
 const emit = (session) => listeners.forEach((listener) => listener(session));
@@ -22,7 +23,7 @@ async function call(path, init = {}, token) {
   if (!response.ok) throw new Error(data?.msg || data?.error_description || data?.message || `Erreur ${response.status}`);
   return data;
 }
-const redirect = () => window.location.origin + window.location.pathname;
+const redirect = () => AUTH_REDIRECT_URL;
 export async function signUp(email, password, username) {
   const data = await call(`/auth/v1/signup?redirect_to=${encodeURIComponent(redirect())}`, { method: 'POST', body: JSON.stringify({ email, password, data: { username } }) });
   if (data?.access_token) save(data);
